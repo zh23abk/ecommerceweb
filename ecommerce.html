@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vogue &amp; Valor | Premium Apparel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header">
+        <button type="button" class="logo-button" aria-label="Reload Vogue and Valor homepage">
+            VOGUE &amp; VALOR
+        </button>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+            <ul class="nav-list">
+                <li>
+                    <button type="button" class="nav-item" data-modal-target="cart">
+                        Bag <span aria-live="polite">(0)</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="nav-item" data-modal-target="size">
+                        Size Guide
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="nav-item" data-modal-target="auth">
+                        Account
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section class="hero" aria-labelledby="page-title">
+            <div class="hero-content">
+                <h1 id="page-title">The Equinox Collection</h1>
+                <p>Timeless silhouettes crafted from sustainably sourced Italian silk. Discover the intersection of comfort and high-fashion utility.</p>
+                <button type="button" class="btn-black btn-inline" data-scroll-target="catalog">
+                    Shop Collection
+                </button>
+            </div>
+        </section>
+
+        <section class="catalog-section" aria-labelledby="featured-title">
+            <h2 id="featured-title" class="section-title">Featured Curations</h2>
+
+            <div class="product-grid" id="catalog">
+                <article class="product-card">
+                    <img src="https://images.unsplash.com/photo-1539109132382-381bb3f1c2b5?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Model wearing a dark midnight trench coat">
+                    <div class="product-info">
+                        <h3>Midnight Trench</h3>
+                        <p class="price">$890.00</p>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="Model wearing ivory pleated trousers">
+                    <div class="product-info">
+                        <h3>Ivory Pleated Trouser</h3>
+                        <p class="price">$450.00</p>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <button type="button" class="custom-order-button" aria-label="Request a custom order">
+                        <svg aria-hidden="true" focusable="false" width="40" height="40" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="visually-hidden">Request a custom order</span>
+                    </button>
+                    <div class="product-info">
+                        <h3>Request Custom Order</h3>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <section aria-labelledby="boutique-info">
+            <h2 id="boutique-info">Boutique Info</h2>
+            <p>1244 Madison Ave, New York<br>Monday - Friday: 10am - 7pm</p>
+        </section>
+
+        <section aria-labelledby="support-info">
+            <h2 id="support-info">Support</h2>
+            <p id="return-policy">Review our <a href="#return-policy">return policy information</a>.</p>
+            <p id="shipping-updates">Read our <a href="#shipping-updates">shipping update information</a>.</p>
+        </section>
+
+        <section aria-labelledby="newsletter-info">
+            <h2 id="newsletter-info">Newsletter</h2>
+            <div class="coupon-panel">
+                <p class="coupon-code">Newsletter code: VOGUE2026</p>
+                <button type="button" class="coupon-copy" data-copy-text="VOGUE2026">
+                    Copy newsletter code
+                </button>
+            </div>
+            <p class="status-message" id="copy-status" aria-live="polite"></p>
+        </section>
+    </footer>
+
+    <div id="mod-cart" class="modal-overlay" hidden>
+        <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+            <button type="button" class="close-trigger" data-close-modal aria-label="Close cart dialog">
+                &times;
+            </button>
+            <h2 id="cart-title">Your Selection</h2>
+            <div class="checkout-panel">
+                <p class="muted-text">Your bag is currently empty.</p>
+                <form>
+                    <label for="promo-code">Gift card or promo code</label>
+                    <input type="text" id="promo-code" name="promo-code" autocomplete="off">
+                    <button type="button" class="btn-black" data-close-modal>
+                        Proceed to Secure Pay
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div id="mod-size" class="modal-overlay" hidden>
+        <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="size-title" aria-describedby="size-help">
+            <button type="button" class="close-trigger" data-close-modal aria-label="Close size guide dialog">
+                &times;
+            </button>
+            <h2 id="size-title">Fit Consultant</h2>
+            <p id="size-help" class="muted-text">Enter your height and weight to estimate your fit.</p>
+            <form id="fit-form" novalidate>
+                <div class="form-field">
+                    <label for="user-height">Your Height (cm)</label>
+                    <input type="text" id="user-height" name="user-height" inputmode="numeric" pattern="[0-9]*" aria-describedby="size-help fit-status" placeholder="180">
+                </div>
+                <div class="form-field">
+                    <label for="user-weight">Your Weight (kg)</label>
+                    <input type="text" id="user-weight" name="user-weight" inputmode="numeric" pattern="[0-9]*" aria-describedby="size-help fit-status" placeholder="75">
+                </div>
+                <p class="status-message" id="fit-status" aria-live="polite"></p>
+                <button type="submit" class="btn-black">Calculate My Fit</button>
+            </form>
+        </section>
+    </div>
+
+    <div id="mod-auth" class="modal-overlay" hidden>
+        <section class="modal-box" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+            <button type="button" class="close-trigger" data-close-modal aria-label="Close account dialog">
+                &times;
+            </button>
+            <h2 id="auth-title">Client Login</h2>
+            <form>
+                <div class="checkbox-field">
+                    <input type="checkbox" id="remember-device" name="remember-device">
+                    <label for="remember-device">Remember this device</label>
+                </div>
+                <p class="server-status">Identity Server Status: Ready</p>
+                <button type="button" class="btn-black" data-close-modal>Sign In</button>
+            </form>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

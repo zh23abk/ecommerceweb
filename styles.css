@@ -1,0 +1,382 @@
+:root {
+    --accent: #8a6420;
+    --muted: #56565f;
+    --bg: #ffffff;
+    --panel: #fdfcf7;
+    --text: #18181b;
+    --border: #d9d9df;
+    --focus: #0f62fe;
+    --footer-bg: #18181b;
+    --footer-text: #d4d4d8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--bg);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+}
+
+a {
+    color: #f1c76a;
+}
+
+a:hover {
+    color: #ffffff;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Visible focus styles are required for keyboard users. */
+:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    color: #ffffff;
+    background: #000000;
+    text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    top: 1rem;
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.875rem 5%;
+    background: #ffffff;
+    border-bottom: 1px solid #f4f4f5;
+}
+
+.logo-button {
+    padding: 0;
+    color: #18181b;
+    background: transparent;
+    border: 0;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-align: left;
+}
+
+.nav-list {
+    display: flex;
+    gap: 1.875rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.nav-item {
+    padding: 0.35rem 0;
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+
+.nav-item:hover {
+    color: #000000;
+}
+
+.hero {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10%;
+    background: var(--panel);
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 680px;
+}
+
+.hero h1 {
+    margin: 0 0 0.625rem;
+    font-size: 3rem;
+    font-weight: 300;
+    line-height: 1.2;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 1.875rem;
+    color: var(--muted);
+}
+
+.section-title {
+    margin: 0;
+    padding: 3.75rem 0 1.25rem;
+    color: var(--accent);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    padding: 0 5%;
+    margin-bottom: 5rem;
+}
+
+.product-card img,
+.custom-order-button {
+    width: 100%;
+    height: 400px;
+}
+
+.product-card img {
+    display: block;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 0.9375rem 0;
+}
+
+.product-info h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.price {
+    margin: 0.25rem 0 0;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.custom-order-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #56565f;
+    background: #f9f9f9;
+    border: 1px solid transparent;
+}
+
+.custom-order-button:hover {
+    border-color: var(--border);
+}
+
+.site-footer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    padding: 5rem 5%;
+    color: var(--footer-text);
+    background: var(--footer-bg);
+    font-size: 0.9rem;
+}
+
+.site-footer h2 {
+    margin: 0 0 1.25rem;
+    color: #ffffff;
+    font-size: 1rem;
+}
+
+.coupon-panel {
+    padding: 0.625rem;
+    margin-top: 1.25rem;
+    border: 1px dashed #f1c76a;
+    opacity: 1;
+}
+
+.coupon-code {
+    margin: 0;
+    color: #f1c76a;
+}
+
+.coupon-copy {
+    margin-top: 0.5rem;
+    padding: 0.35rem 0.5rem;
+    color: #18181b;
+    background: #ffffff;
+    border: 1px solid #ffffff;
+    font-size: 0.75rem;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-box {
+    position: relative;
+    width: min(90vw, 500px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2.5rem;
+    background: #ffffff;
+}
+
+.modal-box h2 {
+    margin-top: 0;
+    line-height: 1.2;
+}
+
+.close-trigger {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: #18181b;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.checkout-panel {
+    padding: 1.25rem 0;
+    border-top: 1px solid #eeeeee;
+}
+
+.muted-text {
+    color: var(--muted);
+}
+
+.server-status {
+    color: var(--accent);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.form-field {
+    margin: 1rem 0;
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 0.35rem;
+}
+
+input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+}
+
+.checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.checkbox-field input {
+    width: auto;
+}
+
+.btn-black {
+    width: 100%;
+    padding: 0.9375rem 1.875rem;
+    margin-top: 1.25rem;
+    color: #ffffff;
+    background: #000000;
+    border: 2px solid #000000;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+.btn-black:hover {
+    background: #242424;
+}
+
+.btn-inline {
+    width: auto;
+}
+
+.status-message {
+    min-height: 1.5rem;
+    margin: 0.75rem 0 0;
+    color: #5f4200;
+}
+
+@media (max-width: 720px) {
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.25rem 5%;
+    }
+
+    .nav-list {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .hero {
+        min-height: 60vh;
+        padding: 3rem 5%;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .site-footer {
+        grid-template-columns: 1fr;
+        padding: 3rem 5%;
+    }
+
+    .modal-box {
+        padding: 2rem 1.25rem;
+    }
+}
